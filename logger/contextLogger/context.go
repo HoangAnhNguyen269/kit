@@ -3,6 +3,7 @@ package contextLogger
 import (
 	"context"
 	"github.com/HoangAnhNguyen269/kit/logger"
+	"github.com/HoangAnhNguyen269/kit/logger/provider/zapx"
 )
 
 type ctxKey struct{}
@@ -17,6 +18,5 @@ func FromContext(ctx context.Context) logger.Logger {
 	if l, ok := ctx.Value(ctxKey{}).(logger.Logger); ok && l != nil {
 		return l.WithContext(ctx)
 	}
-	// Use the default config from the logger package
-	return logger.MustNew(logger.DefaultConfig()).WithContext(ctx)
+	return zapx.NewDefaultLogger().WithContext(ctx)
 }

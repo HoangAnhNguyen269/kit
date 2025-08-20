@@ -2,12 +2,13 @@ package zapx
 
 import (
 	"fmt"
+	"github.com/HoangAnhNguyen269/kit/logger"
 )
 
 // DefaultConfig chỉ bật console+JSON ở mức Info
-func DefaultConfig() *Config {
-	return &Config{
-		Level:          InfoLevel,
+func DefaultConfig() *logger.Config {
+	return &logger.Config{
+		Level:          logger.InfoLevel,
 		JSON:           true,
 		ConsoleEnabled: true,
 		FileConfig:     nil,
@@ -16,7 +17,7 @@ func DefaultConfig() *Config {
 }
 
 // NewDefaultLogger khởi một Logger dùng DefaultConfig và panic nếu lỗi
-func NewDefaultLogger() Logger {
+func NewDefaultLogger() logger.Logger {
 	// Dùng zap adapter (provider/zapx) với DefaultConfig()
 	log, err := New(DefaultConfig())
 	if err != nil {

@@ -3,34 +3,31 @@ package zapx
 import (
 	"bytes"
 	"fmt"
-
+	"github.com/HoangAnhNguyen269/kit/logger"
 	"github.com/elastic/go-elasticsearch/v8"
 	"go.uber.org/zap/zapcore"
 )
 
 type elasticProvider struct{}
 
-func (elasticProvider) Provide(cfg *Config, encCfg zapcore.EncoderConfig, lvl zapcore.Level) (zapcore.Core, error) {
+func (elasticProvider) Provide(cfg *logger.Config, encCfg zapcore.EncoderConfig, lvl zapcore.Level) (zapcore.Core, error) {
 	ec := cfg.ElasticConfig
 	if ec == nil {
 		return nil, nil
 	}
+
 	client, err := elasticsearch.NewClient(elasticsearch.Config{
 		Addresses: []string{ec.URL},
 	})
 	if err != nil {
 		return nil, fmt.Errorf("init ES client: %w", err)
 	}
+
 	writer := &elasticSyncer{client: client, index: ec.Index}
-	enc := zapcore.NewJSONEncoder(encCfg)
+	enc := zapcore.NewJSONEncoder(encCfg) // ES luôn dùng JSON
 	return zapcore.NewCore(enc, zapcore.AddSync(writer), lvl), nil
 }
 
-func init() {
-	Register(elasticProvider{})
-}
-
-// elasticSyncer implement zapcore.WriteSyncer
 type elasticSyncer struct {
 	client *elasticsearch.Client
 	index  string

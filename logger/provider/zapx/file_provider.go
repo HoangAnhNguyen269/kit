@@ -2,23 +2,25 @@ package zapx
 
 import (
 	"fmt"
-	"os"
-	"path/filepath"
-
+	"github.com/HoangAnhNguyen269/kit/logger"
 	"go.uber.org/zap/zapcore"
 	"gopkg.in/natefinch/lumberjack.v2"
+	"os"
+	"path/filepath"
 )
 
 type fileProvider struct{}
 
-func (fileProvider) Provide(cfg *Config, encCfg zapcore.EncoderConfig, lvl zapcore.Level) (zapcore.Core, error) {
+func (fileProvider) Provide(cfg *logger.Config, encCfg zapcore.EncoderConfig, lvl zapcore.Level) (zapcore.Core, error) {
 	fc := cfg.FileConfig
 	if fc == nil {
 		return nil, nil
 	}
+
 	if err := os.MkdirAll(filepath.Dir(fc.Filename), 0o755); err != nil {
 		return nil, fmt.Errorf("cannot create log dir: %w", err)
 	}
+
 	writer := &lumberjack.Logger{
 		Filename:   fc.Filename,
 		MaxSize:    fc.MaxSize,
@@ -26,13 +28,13 @@ func (fileProvider) Provide(cfg *Config, encCfg zapcore.EncoderConfig, lvl zapco
 		MaxAge:     fc.MaxAge,
 		Compress:   fc.Compress,
 	}
-	enc := zapcore.NewJSONEncoder(encCfg)
-	if !cfg.JSON {
+
+	var enc zapcore.Encoder
+	if cfg.JSON {
+		enc = zapcore.NewJSONEncoder(encCfg)
+	} else {
 		enc = zapcore.NewConsoleEncoder(encCfg)
 	}
-	return zapcore.NewCore(enc, zapcore.AddSync(writer), lvl), nil
-}
 
-func init() {
-	Register(fileProvider{})
+	return zapcore.NewCore(enc, zapcore.AddSync(writer), lvl), nil
 }
