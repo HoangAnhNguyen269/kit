@@ -18,8 +18,9 @@ func DefaultConfig() *logger.Config {
 
 // NewDefaultLogger khởi một Logger dùng DefaultConfig và panic nếu lỗi
 func NewDefaultLogger() logger.Logger {
-	// Dùng zap adapter (provider/zapx) với DefaultConfig()
-	log, err := New(DefaultConfig())
+	// Use development defaults for the default logger
+	opts := logger.DefaultDevelopmentOptions()
+	log, err := NewWithOptions(opts)
 	if err != nil {
 		panic(fmt.Sprintf("failed to create default logger: %v", err))
 	}
