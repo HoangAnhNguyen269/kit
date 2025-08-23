@@ -3,7 +3,7 @@ package zapx
 import (
 	"bytes"
 	"fmt"
-	"github.com/HoangAnhNguyen269/kit/logger"
+	"github.com/HoangAnhNguyen269/kit/logger/v2"
 	"github.com/elastic/go-elasticsearch/v8"
 	"go.uber.org/zap/zapcore"
 )

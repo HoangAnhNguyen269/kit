@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/HoangAnhNguyen269/kit/logger"
+	"github.com/HoangAnhNguyen269/kit/logger/v2"
 	"go.opentelemetry.io/otel/trace"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"

@@ -1,7 +1,7 @@
 package zapx
 
 import (
-	"github.com/HoangAnhNguyen269/kit/logger"
+	"github.com/HoangAnhNguyen269/kit/logger/v2"
 	"go.uber.org/zap/zapcore"
 )
 

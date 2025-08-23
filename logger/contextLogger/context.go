@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/HoangAnhNguyen269/kit/logger"
-	"github.com/HoangAnhNguyen269/kit/logger/provider/zapx"
+	"github.com/HoangAnhNguyen269/kit/logger/v2"
+	"github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx"
 	"go.opentelemetry.io/otel/trace"
 )
 

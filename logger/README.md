@@ -5,7 +5,7 @@ A production-grade Go logger library with structured logging, multiple output pr
 ## Installation
 
 ```bash
-go get github.com/HoangAnhNguyen269/kit/logger
+go get github.com/HoangAnhNguyen269/kit/logger/v2
 ```
 
 ## ⚠️ Migration Guide
@@ -59,8 +59,8 @@ package main
 
 import (
     "context"
-    "github.com/HoangAnhNguyen269/kit/logger"
-    _ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx" // Required import
+    "github.com/HoangAnhNguyen269/kit/logger/v2"
+    _ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx" // Required import
 )
 
 func main() {
@@ -83,8 +83,8 @@ package main
 
 import (
     "context"
-    "github.com/HoangAnhNguyen269/kit/logger"
-    _ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx" // Required import
+    "github.com/HoangAnhNguyen269/kit/logger/v2"
+    _ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx" // Required import
 )
 
 func main() {
@@ -204,8 +204,8 @@ import (
     "context"
     "time"
     
-    "github.com/HoangAnhNguyen269/kit/logger"
-    _ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx"
+    "github.com/HoangAnhNguyen269/kit/logger/v2"
+    _ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx"
 )
 
 func main() {
@@ -351,9 +351,9 @@ package main
 
 import (
     "net/http"
-    "github.com/HoangAnhNguyen269/kit/logger"
-    "github.com/HoangAnhNguyen269/kit/logger/contextLogger"
-    _ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx"
+    "github.com/HoangAnhNguyen269/kit/logger/v2"
+    "github.com/HoangAnhNguyen269/kit/logger/v2/contextLogger"
+    _ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx"
 )
 
 func main() {
@@ -537,7 +537,7 @@ The logger handles various error conditions gracefully:
 
 ### Common Issues
 
-1. **"no logger builder registered"**: Add `_ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx"` import
+1. **"no logger builder registered"**: Add `_ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx"` import
 2. **Elasticsearch connection fails**: Check network, auth, and TLS configuration
 3. **High memory usage**: Enable sampling, reduce batch sizes
 4. **Missing trace_id**: Ensure OpenTelemetry is properly initialized
@@ -588,9 +588,9 @@ import (
     "net/http"
     "time"
     
-    "github.com/HoangAnhNguyen269/kit/logger"
-    "github.com/HoangAnhNguyen269/kit/logger/contextLogger"
-    _ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx"
+    "github.com/HoangAnhNguyen269/kit/logger/v2"
+    "github.com/HoangAnhNguyen269/kit/logger/v2/contextLogger"
+    _ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx"
 )
 
 func main() {
@@ -927,7 +927,7 @@ groups:
    - **No user code changes** needed - backward compatible
 
 3. **Provider Import**: Must import zapx provider for registration
-   - **Required**: Add `_ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx"`
+   - **Required**: Add `_ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx"`
 
 #### **Maintained Compatibility**
 - ✅ Legacy `Config` struct and `MustNew(cfg)` still work

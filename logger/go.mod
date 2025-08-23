@@ -1,4 +1,4 @@
-module github.com/HoangAnhNguyen269/kit/logger
+module github.com/HoangAnhNguyen269/kit/logger/v2
 
 go 1.23.0
 

@@ -2,7 +2,7 @@ package zapx
 
 import (
 	"fmt"
-	"github.com/HoangAnhNguyen269/kit/logger"
+	"github.com/HoangAnhNguyen269/kit/logger/v2"
 )
 
 // DefaultConfig chỉ bật console+JSON ở mức Info
