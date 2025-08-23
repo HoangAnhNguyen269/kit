@@ -28,3 +28,8 @@ require (
 	golang.org/x/sys v0.33.0 // indirect
 	google.golang.org/protobuf v1.36.6 // indirect
 )
+
+retract (
+    v1.0.0 // invalid release, use v0.0.1
+    v1.0.1 // invalid release, use v0.0.1
+)
