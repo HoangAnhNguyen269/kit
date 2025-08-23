@@ -6,9 +6,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/HoangAnhNguyen269/kit/logger/v2"
-	"github.com/HoangAnhNguyen269/kit/logger/v2/contextLogger"
-	_ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx" // Import to register the builder
+	"github.com/HoangAnhNguyen269/kit/logger"
+	"github.com/HoangAnhNguyen269/kit/logger/contextLogger"
+	_ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx" // Import to register the builder
 )
 
 func TestWithLogger(t *testing.T) {

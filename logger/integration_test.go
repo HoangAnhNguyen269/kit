@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/HoangAnhNguyen269/kit/logger/v2"
-	"github.com/HoangAnhNguyen269/kit/logger/v2/contextLogger"
-	_ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx"
+	"github.com/HoangAnhNguyen269/kit/logger"
+	"github.com/HoangAnhNguyen269/kit/logger/contextLogger"
+	_ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx"
 )
 
 // TestFullIntegration tests the complete logger lifecycle and functionality

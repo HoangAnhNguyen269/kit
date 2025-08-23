@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/HoangAnhNguyen269/kit/logger/v2"
-	_ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx" // Import to register the builder
+	"github.com/HoangAnhNguyen269/kit/logger"
+	_ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx" // Import to register the builder
 )
 
 func TestNewDevelopment(t *testing.T) {

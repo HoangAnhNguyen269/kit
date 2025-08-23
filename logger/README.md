@@ -5,7 +5,7 @@ A production-grade Go logger library with structured logging, multiple output pr
 ## Installation
 
 ```bash
-go get github.com/HoangAnhNguyen269/kit/logger/v2
+go get github.com/HoangAnhNguyen269/kit/logger
 ```
 
 ## ⚠️ Migration Guide
@@ -58,21 +58,21 @@ logger.F.Err(err) // New error helper
 package main
 
 import (
-    "context"
-    "github.com/HoangAnhNguyen269/kit/logger/v2"
-    _ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx" // Required import
+  "context"
+  "github.com/HoangAnhNguyen269/kit/logger"
+  _ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx" // Required import
 )
 
 func main() {
-    // Development logger: console output, debug level, human-readable
-    log, err := logger.NewDevelopment()
-    if err != nil {
-        panic(err)
-    }
-    defer log.Close(context.Background())
+  // Development logger: console output, debug level, human-readable
+  log, err := logger.NewDevelopment()
+  if err != nil {
+    panic(err)
+  }
+  defer log.Close(context.Background())
 
-    log.Info("Application started", logger.F.String("env", "dev"))
-    log.Debug("Debug info", logger.F.Int("user_count", 42))
+  log.Info("Application started", logger.F.String("env", "dev"))
+  log.Debug("Debug info", logger.F.Int("user_count", 42))
 }
 ```
 
@@ -82,27 +82,27 @@ func main() {
 package main
 
 import (
-    "context"
-    "github.com/HoangAnhNguyen269/kit/logger/v2"
-    _ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx" // Required import
+  "context"
+  "github.com/HoangAnhNguyen269/kit/logger"
+  _ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx" // Required import
 )
 
 func main() {
-    // Production logger: JSON output, sampling, structured logging
-    log, err := logger.NewProduction(
-        logger.WithService("my-service"),
-        logger.WithSampling(logger.Sampling{Initial: 100, Thereafter: 100}),
-        logger.WithMetrics(logger.MetricsOptions{
-            Enabled:      true,
-            AutoRegister: true, // Auto-register Prometheus metrics
-        }),
-    )
-    if err != nil {
-        panic(err)
-    }
-    defer log.Close(context.Background())
+  // Production logger: JSON output, sampling, structured logging
+  log, err := logger.NewProduction(
+    logger.WithService("my-service"),
+    logger.WithSampling(logger.Sampling{Initial: 100, Thereafter: 100}),
+    logger.WithMetrics(logger.MetricsOptions{
+      Enabled:      true,
+      AutoRegister: true, // Auto-register Prometheus metrics
+    }),
+  )
+  if err != nil {
+    panic(err)
+  }
+  defer log.Close(context.Background())
 
-    log.Info("Service started", logger.F.String("version", "1.0.0"))
+  log.Info("Service started", logger.F.String("version", "1.0.0"))
 }
 ```
 
@@ -120,7 +120,7 @@ func main() {
 
 #### Production (`logger.NewProduction()`)
 - JSON output
-- Info level logging  
+- Info level logging
 - UTC timestamps (RFC3339Nano)
 - Caller information enabled
 - Sampling: Initial=100, Thereafter=100
@@ -131,33 +131,33 @@ func main() {
 
 ```go
 log, err := logger.NewProduction(
-    logger.WithService("api-gateway"),
-    logger.WithLevel("warn"),
-    logger.WithSampling(logger.Sampling{Initial: 50, Thereafter: 200}),
-    logger.WithFile(logger.FileSink{
-        Path:        "/var/log/app.log",
-        MaxSizeMB:   100,
-        MaxBackups:  5,
-        MaxAgeDays:  30,
-        Compress:    true,
-    }),
-    logger.WithElastic(logger.ElasticSink{
-        Addresses:     []string{"https://es1:9200", "https://es2:9200"},
-        Index:         "logs-%Y.%m.%d", // Date-based indices (default: <service>-%Y.%m.%d)
-        APIKey:        "your-api-key",
-        FlushInterval: 5 * time.Second,
-        BulkActions:   1000,
-        Retry: logger.Retry{
-            Max:        5,
-            BackoffMin: 100 * time.Millisecond,
-            BackoffMax: 5 * time.Second,
-        },
-        DLQPath: "/var/log/elasticsearch-dlq.log", // Dead letter queue
-    }),
-    logger.WithMetrics(logger.MetricsOptions{
-        Enabled:      true,
-        AutoRegister: true,
-    }),
+logger.WithService("api-gateway"),
+logger.WithLevel("warn"),
+logger.WithSampling(logger.Sampling{Initial: 50, Thereafter: 200}),
+logger.WithFile(logger.FileSink{
+Path:        "/var/log/app.log",
+MaxSizeMB:   100,
+MaxBackups:  5,
+MaxAgeDays:  30,
+Compress:    true,
+}),
+logger.WithElastic(logger.ElasticSink{
+Addresses:     []string{"https://es1:9200", "https://es2:9200"},
+Index:         "logs-%Y.%m.%d", // Date-based indices (default: <service>-%Y.%m.%d)
+APIKey:        "your-api-key",
+FlushInterval: 5 * time.Second,
+BulkActions:   1000,
+Retry: logger.Retry{
+Max:        5,
+BackoffMin: 100 * time.Millisecond,
+BackoffMax: 5 * time.Second,
+},
+DLQPath: "/var/log/elasticsearch-dlq.log", // Dead letter queue
+}),
+logger.WithMetrics(logger.MetricsOptions{
+Enabled:      true,
+AutoRegister: true,
+}),
 )
 ```
 
@@ -168,28 +168,28 @@ log, err := logger.NewProduction(
 #### Authentication Options
 ```go
 logger.WithElastic(logger.ElasticSink{
-    // Option 1: API Key (recommended)
-    APIKey: "your-api-key",
-    
-    // Option 2: Basic Auth
-    Username: "elastic",
-    Password: "password",
-    
-    // Option 3: Service Token
-    ServiceToken: "service-token",
-    
-    // Option 4: Cloud ID (for Elastic Cloud)
-    CloudID: "cloud-id-string",
+// Option 1: API Key (recommended)
+APIKey: "your-api-key",
+
+// Option 2: Basic Auth
+Username: "elastic",
+Password: "password",
+
+// Option 3: Service Token
+ServiceToken: "service-token",
+
+// Option 4: Cloud ID (for Elastic Cloud)
+CloudID: "cloud-id-string",
 })
 ```
 
 #### TLS Configuration
 ```go
 logger.WithElastic(logger.ElasticSink{
-    CACert:             []byte("-----BEGIN CERTIFICATE-----\n..."),
-    ClientCert:         []byte("-----BEGIN CERTIFICATE-----\n..."),
-    ClientKey:          []byte("-----BEGIN PRIVATE KEY-----\n..."),
-    InsecureSkipVerify: false, // Set true only for testing
+CACert:             []byte("-----BEGIN CERTIFICATE-----\n..."),
+ClientCert:         []byte("-----BEGIN CERTIFICATE-----\n..."),
+ClientKey:          []byte("-----BEGIN PRIVATE KEY-----\n..."),
+InsecureSkipVerify: false, // Set true only for testing
 })
 ```
 
@@ -201,40 +201,40 @@ When Elasticsearch is unavailable, the logger handles failures gracefully:
 package main
 
 import (
-    "context"
-    "time"
-    
-    "github.com/HoangAnhNguyen269/kit/logger/v2"
-    _ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx"
+  "context"
+  "time"
+
+  "github.com/HoangAnhNguyen269/kit/logger"
+  _ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx"
 )
 
 func main() {
-    // Configure Elasticsearch with DLQ for reliability
-    log, err := logger.NewProduction(
-        logger.WithService("my-service"),
-        logger.WithElastic(logger.ElasticSink{
-            Addresses: []string{"https://elasticsearch:9200"},
-            APIKey:    "your-api-key",
-            DLQPath:   "/var/log/elasticsearch-dlq.log", // Failed logs written here
-            Retry: logger.Retry{
-                Max:        3,
-                BackoffMin: 100 * time.Millisecond,
-                BackoffMax: 5 * time.Second,
-            },
-        }),
-        logger.WithMetrics(logger.MetricsOptions{
-            Enabled: true, // Track dropped logs via metrics
-        }),
-    )
-    if err != nil {
-        panic(err)
-    }
-    defer log.Close(context.Background())
+  // Configure Elasticsearch with DLQ for reliability
+  log, err := logger.NewProduction(
+    logger.WithService("my-service"),
+    logger.WithElastic(logger.ElasticSink{
+      Addresses: []string{"https://elasticsearch:9200"},
+      APIKey:    "your-api-key",
+      DLQPath:   "/var/log/elasticsearch-dlq.log", // Failed logs written here
+      Retry: logger.Retry{
+        Max:        3,
+        BackoffMin: 100 * time.Millisecond,
+        BackoffMax: 5 * time.Second,
+      },
+    }),
+    logger.WithMetrics(logger.MetricsOptions{
+      Enabled: true, // Track dropped logs via metrics
+    }),
+  )
+  if err != nil {
+    panic(err)
+  }
+  defer log.Close(context.Background())
 
-    // Normal logging - if ES is down, logs go to DLQ automatically
-    log.Info("This message will be written to DLQ if Elasticsearch is unavailable")
+  // Normal logging - if ES is down, logs go to DLQ automatically
+  log.Info("This message will be written to DLQ if Elasticsearch is unavailable")
 
-    // Monitor the logs_dropped_total{sink="elasticsearch"} metric to detect issues
+  // Monitor the logs_dropped_total{sink="elasticsearch"} metric to detect issues
 }
 ```
 
@@ -248,13 +248,13 @@ func main() {
 
 ```go
 logger.WithContext(logger.ContextKeys{
-    // Context keys for extracting values
-    RequestIDKey: "request_id",
-    UserIDKey:    "user_id",
-    
-    // HTTP header names
-    RequestIDHeader: "X-Request-ID",
-    UserIDHeader:    "X-User-ID",
+// Context keys for extracting values
+RequestIDKey: "request_id",
+UserIDKey:    "user_id",
+
+// HTTP header names
+RequestIDHeader: "X-Request-ID",
+UserIDHeader:    "X-User-ID",
 })
 ```
 
@@ -333,14 +333,14 @@ This section provides a comprehensive reference of all default values for config
 
 ```go
 import (
-    "go.opentelemetry.io/otel"
-    "go.opentelemetry.io/otel/trace"
+"go.opentelemetry.io/otel"
+"go.opentelemetry.io/otel/trace"
 )
 
 func handleRequest(ctx context.Context) {
-    // OpenTelemetry span context is automatically extracted
-    log := logger.FromContext(ctx) // Gets trace_id and span_id automatically
-    log.Info("Processing request") // Will include trace_id and span_id
+// OpenTelemetry span context is automatically extracted
+log := logger.FromContext(ctx) // Gets trace_id and span_id automatically
+log.Info("Processing request") // Will include trace_id and span_id
 }
 ```
 
@@ -350,40 +350,40 @@ func handleRequest(ctx context.Context) {
 package main
 
 import (
-    "net/http"
-    "github.com/HoangAnhNguyen269/kit/logger/v2"
-    "github.com/HoangAnhNguyen269/kit/logger/v2/contextLogger"
-    _ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx"
+  "net/http"
+  "github.com/HoangAnhNguyen269/kit/logger"
+  "github.com/HoangAnhNguyen269/kit/logger/contextLogger"
+  _ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx"
 )
 
 func main() {
-    log, _ := logger.NewProduction()
-    defer log.Close(context.Background())
+  log, _ := logger.NewProduction()
+  defer log.Close(context.Background())
 
-    // Configure middleware
-    middleware := contextLogger.HTTPMiddleware(logger.ContextKeys{
-        RequestIDKey:    "request_id",
-        UserIDKey:       "user_id",
-        RequestIDHeader: "X-Request-ID", 
-        UserIDHeader:    "X-User-ID",
-    })
+  // Configure middleware
+  middleware := contextLogger.HTTPMiddleware(logger.ContextKeys{
+    RequestIDKey:    "request_id",
+    UserIDKey:       "user_id",
+    RequestIDHeader: "X-Request-ID",
+    UserIDHeader:    "X-User-ID",
+  })
 
-    handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-        // Store logger in request context
-        ctx := contextLogger.WithLogger(r.Context(), log)
-        
-        // Get logger with automatic request/user ID and trace correlation
-        reqLog := contextLogger.FromContext(ctx)
-        reqLog.Info("Request received", 
-            logger.F.String("method", r.Method),
-            logger.F.String("path", r.URL.Path),
-        )
-        
-        // Your handler logic here
-        w.WriteHeader(http.StatusOK)
-    })
+  handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+    // Store logger in request context
+    ctx := contextLogger.WithLogger(r.Context(), log)
 
-    http.ListenAndServe(":8080", middleware(handler))
+    // Get logger with automatic request/user ID and trace correlation
+    reqLog := contextLogger.FromContext(ctx)
+    reqLog.Info("Request received",
+      logger.F.String("method", r.Method),
+      logger.F.String("path", r.URL.Path),
+    )
+
+    // Your handler logic here
+    w.WriteHeader(http.StatusOK)
+  })
+
+  http.ListenAndServe(":8080", middleware(handler))
 }
 ```
 
@@ -392,10 +392,10 @@ func main() {
 ### Auto Registration
 ```go
 log, err := logger.NewProduction(
-    logger.WithMetrics(logger.MetricsOptions{
-        Enabled:      true,
-        AutoRegister: true, // Registers with prometheus.DefaultRegisterer
-    }),
+logger.WithMetrics(logger.MetricsOptions{
+Enabled:      true,
+AutoRegister: true, // Registers with prometheus.DefaultRegisterer
+}),
 )
 
 // Metrics endpoint
@@ -405,8 +405,8 @@ http.Handle("/metrics", promhttp.Handler())
 ### Manual Registration
 ```go
 import (
-    "github.com/prometheus/client_golang/prometheus"
-    "github.com/prometheus/client_golang/prometheus/promhttp"
+"github.com/prometheus/client_golang/prometheus"
+"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 // Create custom registry
@@ -415,7 +415,7 @@ registry := prometheus.NewRegistry()
 // Register logger metrics manually
 collectors := logger.MetricsCollectors()
 for _, collector := range collectors {
-    registry.MustRegister(collector)
+registry.MustRegister(collector)
 }
 
 // Use custom registry for metrics endpoint
@@ -425,7 +425,7 @@ http.Handle("/metrics", promhttp.HandlerFor(registry, promhttp.HandlerOpts{}))
 ### Available Metrics
 
 - `logs_written_total{level,sink}` - Counter of log messages written
-- `logs_dropped_total{sink,reason}` - Counter of dropped log messages  
+- `logs_dropped_total{sink,reason}` - Counter of dropped log messages
 - `es_bulk_retries_total{reason}` - Counter of Elasticsearch bulk retries
 - `es_queue_depth{service}` - Gauge of current Elasticsearch queue depth
 - `es_bulk_latency_seconds{operation,status}` - Histogram of bulk operation latency
@@ -437,24 +437,24 @@ http.Handle("/metrics", promhttp.HandlerFor(registry, promhttp.HandlerOpts{}))
 ```go
 // All field types supported
 log.Info("User registration completed",
-    logger.F.String("user_id", "usr_123"),
-    logger.F.Int("age", 25),
-    logger.F.Bool("verified", true),
-    logger.F.Duration("processing_time", time.Millisecond*500),
-    logger.F.Any("metadata", map[string]interface{}{
-        "ip":         "192.168.1.1",
-        "user_agent": "Chrome/91.0",
-    }),
-    logger.F.Err(nil), // nil errors are handled gracefully
+logger.F.String("user_id", "usr_123"),
+logger.F.Int("age", 25),
+logger.F.Bool("verified", true),
+logger.F.Duration("processing_time", time.Millisecond*500),
+logger.F.Any("metadata", map[string]interface{}{
+"ip":         "192.168.1.1",
+"user_agent": "Chrome/91.0",
+}),
+logger.F.Err(nil), // nil errors are handled gracefully
 )
 
 // Error logging
 if err := someOperation(); err != nil {
-    log.Error("Operation failed", 
-        logger.F.Err(err),
-        logger.F.String("operation", "user_update"),
-        logger.F.String("user_id", "usr_123"),
-    )
+log.Error("Operation failed",
+logger.F.Err(err),
+logger.F.String("operation", "user_update"),
+logger.F.String("user_id", "usr_123"),
+)
 }
 ```
 
@@ -463,14 +463,14 @@ if err := someOperation(); err != nil {
 ```go
 // Create service-specific logger
 serviceLog := log.With(
-    logger.F.String("service", "payment-processor"),
-    logger.F.String("version", "1.2.3"),
+logger.F.String("service", "payment-processor"),
+logger.F.String("version", "1.2.3"),
 )
 
 // Create request-specific logger  
 requestLog := serviceLog.With(
-    logger.F.String("request_id", "req_xyz789"),
-    logger.F.String("user_id", "usr_456"),
+logger.F.String("request_id", "req_xyz789"),
+logger.F.String("user_id", "usr_456"),
 )
 
 requestLog.Info("Processing payment")
@@ -482,10 +482,10 @@ requestLog.Warn("Payment retry required")
 ```go
 // Sample first 10 messages, then every 100th message
 log, err := logger.NewProduction(
-    logger.WithSampling(logger.Sampling{
-        Initial:    10,   // Log first 10 messages  
-        Thereafter: 100,  // Then every 100th message
-    }),
+logger.WithSampling(logger.Sampling{
+Initial:    10,   // Log first 10 messages  
+Thereafter: 100,  // Then every 100th message
+}),
 )
 
 // Disable sampling entirely
@@ -529,7 +529,7 @@ The logger handles various error conditions gracefully:
 
 - **Elasticsearch unavailable**: Logs written to DLQ if configured
 - **Disk full**: File rotation and cleanup
-- **Network issues**: Retry with exponential backoff + jitter  
+- **Network issues**: Retry with exponential backoff + jitter
 - **Invalid JSON**: Graceful fallback and error logging
 - **Context cancellation**: Respects context timeouts in `Close()`
 
@@ -537,7 +537,7 @@ The logger handles various error conditions gracefully:
 
 ### Common Issues
 
-1. **"no logger builder registered"**: Add `_ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx"` import
+1. **"no logger builder registered"**: Add `_ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx"` import
 2. **Elasticsearch connection fails**: Check network, auth, and TLS configuration
 3. **High memory usage**: Enable sampling, reduce batch sizes
 4. **Missing trace_id**: Ensure OpenTelemetry is properly initialized
@@ -547,7 +547,7 @@ The logger handles various error conditions gracefully:
 ```go
 // Enable debug logging to troubleshoot
 log, err := logger.NewDevelopment(
-    logger.WithLevel("debug"),
+logger.WithLevel("debug"),
 )
 ```
 
@@ -559,20 +559,20 @@ The logger automatically extracts trace information from OpenTelemetry spans:
 
 ```go
 import (
-    "context"
-    "go.opentelemetry.io/otel"
-    "go.opentelemetry.io/otel/trace"
+"context"
+"go.opentelemetry.io/otel"
+"go.opentelemetry.io/otel/trace"
 )
 
 func businessLogic(ctx context.Context) {
-    tracer := otel.Tracer("my-service")
-    
-    ctx, span := tracer.Start(ctx, "process_request")
-    defer span.End()
-    
-    // Logger automatically includes trace_id and span_id
-    log := contextLogger.FromContext(ctx)
-    log.Info("Processing business logic") // Includes trace correlation
+tracer := otel.Tracer("my-service")
+
+ctx, span := tracer.Start(ctx, "process_request")
+defer span.End()
+
+// Logger automatically includes trace_id and span_id
+log := contextLogger.FromContext(ctx)
+log.Info("Processing business logic") // Includes trace correlation
 }
 ```
 
@@ -584,76 +584,76 @@ Complete example showing trace correlation and request/user ID extraction:
 package main
 
 import (
-    "context"
-    "net/http"
-    "time"
-    
-    "github.com/HoangAnhNguyen269/kit/logger/v2"
-    "github.com/HoangAnhNguyen269/kit/logger/v2/contextLogger"
-    _ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx"
+  "context"
+  "net/http"
+  "time"
+
+  "github.com/HoangAnhNguyen269/kit/logger"
+  "github.com/HoangAnhNguyen269/kit/logger/contextLogger"
+  _ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx"
 )
 
 func main() {
-    // Production logger with metrics
-    log, err := logger.NewProduction(
-        logger.WithService("api-gateway"),
-        logger.WithMetrics(logger.MetricsOptions{
-            Enabled:      true,
-            AutoRegister: true,
-        }),
+  // Production logger with metrics
+  log, err := logger.NewProduction(
+    logger.WithService("api-gateway"),
+    logger.WithMetrics(logger.MetricsOptions{
+      Enabled:      true,
+      AutoRegister: true,
+    }),
+  )
+  if err != nil {
+    panic(err)
+  }
+  defer log.Close(context.Background())
+
+  // Correlation middleware
+  middleware := contextLogger.HTTPMiddleware(logger.ContextKeys{
+    RequestIDKey:    "request_id",
+    UserIDKey:       "user_id",
+    RequestIDHeader: "X-Request-ID",
+    UserIDHeader:    "X-User-ID",
+  })
+
+  // Request handler
+  handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+    start := time.Now()
+
+    // Store logger in request context
+    ctx := contextLogger.WithLogger(r.Context(), log)
+
+    // Get correlated logger (includes trace_id, span_id, request_id, user_id)
+    reqLog := contextLogger.FromContext(ctx)
+
+    reqLog.Info("Request started",
+      logger.F.String("method", r.Method),
+      logger.F.String("path", r.URL.Path),
+      logger.F.String("remote_addr", r.RemoteAddr),
     )
-    if err != nil {
-        panic(err)
-    }
-    defer log.Close(context.Background())
 
-    // Correlation middleware
-    middleware := contextLogger.HTTPMiddleware(logger.ContextKeys{
-        RequestIDKey:    "request_id",
-        UserIDKey:       "user_id",
-        RequestIDHeader: "X-Request-ID",
-        UserIDHeader:    "X-User-ID",
-    })
+    // Your business logic here
+    processRequest(ctx)
 
-    // Request handler
-    handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-        start := time.Now()
-        
-        // Store logger in request context
-        ctx := contextLogger.WithLogger(r.Context(), log)
-        
-        // Get correlated logger (includes trace_id, span_id, request_id, user_id)
-        reqLog := contextLogger.FromContext(ctx)
-        
-        reqLog.Info("Request started",
-            logger.F.String("method", r.Method),
-            logger.F.String("path", r.URL.Path),
-            logger.F.String("remote_addr", r.RemoteAddr),
-        )
-        
-        // Your business logic here
-        processRequest(ctx)
-        
-        duration := time.Since(start)
-        reqLog.Info("Request completed",
-            logger.F.Duration("duration", duration),
-            logger.F.Int("status", 200),
-        )
-        
-        w.WriteHeader(http.StatusOK)
-    })
+    duration := time.Since(start)
+    reqLog.Info("Request completed",
+      logger.F.Duration("duration", duration),
+      logger.F.Int("status", 200),
+    )
 
-    // Wire up middleware
-    http.Handle("/api/", middleware(handler))
-    http.Handle("/metrics", promhttp.Handler()) // Metrics endpoint
-    
-    log.Info("Server starting", logger.F.String("addr", ":8080"))
-    http.ListenAndServe(":8080", nil)
+    w.WriteHeader(http.StatusOK)
+  })
+
+  // Wire up middleware
+  http.Handle("/api/", middleware(handler))
+  http.Handle("/metrics", promhttp.Handler()) // Metrics endpoint
+
+  log.Info("Server starting", logger.F.String("addr", ":8080"))
+  http.ListenAndServe(":8080", nil)
 }
 
 func processRequest(ctx context.Context) {
-    log := contextLogger.FromContext(ctx)
-    log.Info("Processing request") // Automatically correlated
+  log := contextLogger.FromContext(ctx)
+  log.Info("Processing request") // Automatically correlated
 }
 ```
 
@@ -663,10 +663,10 @@ func processRequest(ctx context.Context) {
 
 ```go
 log, err := logger.NewProduction(
-    logger.WithMetrics(logger.MetricsOptions{
-        Enabled:      true,
-        AutoRegister: true, // Registers with prometheus.DefaultRegisterer
-    }),
+logger.WithMetrics(logger.MetricsOptions{
+Enabled:      true,
+AutoRegister: true, // Registers with prometheus.DefaultRegisterer
+}),
 )
 
 // Metrics endpoint automatically includes logger metrics
@@ -677,8 +677,8 @@ http.Handle("/metrics", promhttp.Handler())
 
 ```go
 import (
-    "github.com/prometheus/client_golang/prometheus"
-    "github.com/prometheus/client_golang/prometheus/promhttp"
+"github.com/prometheus/client_golang/prometheus"
+"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 // Create custom registry
@@ -691,20 +691,20 @@ registry.MustRegister(prometheus.NewProcessCollector(prometheus.ProcessCollector
 // Register logger metrics
 collectors := logger.MetricsCollectors()
 for _, collector := range collectors {
-    registry.MustRegister(collector)
+registry.MustRegister(collector)
 }
 
 // Create logger with manual registration
 log, err := logger.NewProduction(
-    logger.WithMetrics(logger.MetricsOptions{
-        Enabled:      true,
-        AutoRegister: false, // Manual registration
-    }),
+logger.WithMetrics(logger.MetricsOptions{
+Enabled:      true,
+AutoRegister: false, // Manual registration
+}),
 )
 
 // Use custom registry for metrics
 http.Handle("/metrics", promhttp.HandlerFor(registry, promhttp.HandlerOpts{
-    Registry: registry,
+Registry: registry,
 }))
 ```
 
@@ -767,7 +767,7 @@ groups:
           severity: warning
         annotations:
           summary: "High error log rate detected"
-      
+
       - alert: LogsDropped
         expr: rate(logs_dropped_total[5m]) > 0
         for: 1m
@@ -775,7 +775,7 @@ groups:
           severity: critical
         annotations:
           summary: "Logs are being dropped"
-      
+
       - alert: ElasticsearchBulkFailures
         expr: rate(es_bulk_retries_total[5m]) > 5
         for: 5m
@@ -896,7 +896,6 @@ groups:
 
 #### **Comprehensive Documentation**
 - ✅ Complete README.md rewrite with:
-  - Migration guide for v1→v2 upgrade
   - Quick Start examples (dev/prod)
   - Full configuration reference
   - OpenTelemetry integration examples
@@ -921,13 +920,13 @@ groups:
 
 #### **Breaking Changes (Minimal)**
 1. **Logger Interface**: Added `Close(ctx context.Context) error` method
-   - **Required change**: Add `defer log.Close(context.Background())` after logger creation
-   
+  - **Required change**: Add `defer log.Close(context.Background())` after logger creation
+
 2. **Field Structure**: Internal change from `Field.Value` to `Field.Val` (type: `any`)
-   - **No user code changes** needed - backward compatible
+  - **No user code changes** needed - backward compatible
 
 3. **Provider Import**: Must import zapx provider for registration
-   - **Required**: Add `_ "github.com/HoangAnhNguyen269/kit/logger/v2/provider/zapx"`
+  - **Required**: Add `_ "github.com/HoangAnhNguyen269/kit/logger/provider/zapx"`
 
 #### **Maintained Compatibility**
 - ✅ Legacy `Config` struct and `MustNew(cfg)` still work

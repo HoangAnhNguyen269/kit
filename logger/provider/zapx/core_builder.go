@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/HoangAnhNguyen269/kit/logger/v2"
+	"github.com/HoangAnhNguyen269/kit/logger"
 	"go.uber.org/zap/zapcore"
 	"gopkg.in/natefinch/lumberjack.v2"
 )
